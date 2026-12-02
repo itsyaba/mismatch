@@ -1,0 +1,53 @@
+{
+  "observation": {
+    "url": "/demo/careful/",
+    "finalUrl": "/demo/careful/",
+    "scannedAt": "2026-12-02T21:03:05.132Z",
+    "bannerDetected": true,
+    "passes": [
+      {
+        "pass": "no-click",
+        "interaction": "none",
+        "requests": [],
+        "cookies": []
+      },
+      {
+        "pass": "after-refuse",
+        "interaction": "clicked",
+        "clickedLabel": "Refuse all",
+        "requests": [],
+        "cookies": []
+      },
+      {
+        "pass": "after-accept",
+        "interaction": "clicked",
+        "clickedLabel": "Accept all",
+        "requests": [
+          {
+            "url": "https://plausible.io/js/script.js",
+            "host": "plausible.io",
+            "resourceType": "script",
+            "atMs": 3510,
+            "thirdParty": true,
+            "vendor": "Plausible",
+            "category": "analytics"
+          }
+        ],
+        "cookies": []
+      }
+    ]
+  },
+  "policy": {
+    "url": "/demo/careful/privacy.html",
+    "text": "Privacy policy Last updated 3 November 2026. Shelfwise is a demo site built for testing; it is not a real company. What we collect When you join the waiting list we store your email address so we can tell you when Shelfwise launches. Cookies and tracking Audience measurement runs only after you click \"Accept all\" on the cookie banner. We use Plausible for this, and nothing else. If you click \"Refuse all\", no measurement script is loaded. Sharing Apart from Plausible, we do not send your data to any other company. Back to the site",
+    "mode": "rules-only",
+    "claims": [],
+    "droppedClaims": 0,
+    "vendorsMentioned": [
+      "Plausible"
+    ]
+  },
+  "rows": [],
+  "usage": [],
+  "cached": true
+}

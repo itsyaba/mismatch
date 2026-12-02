@@ -1,0 +1,351 @@
+{
+  "observation": {
+    "url": "/demo/leaky/",
+    "finalUrl": "/demo/leaky/",
+    "scannedAt": "2026-12-02T21:02:58.097Z",
+    "bannerDetected": true,
+    "passes": [
+      {
+        "pass": "no-click",
+        "interaction": "none",
+        "requests": [
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
+            "host": "www.googletagmanager.com",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Google Tag Manager",
+            "category": "tag-manager"
+          },
+          {
+            "url": "https://connect.facebook.net/en_US/fbevents.js",
+            "host": "connect.facebook.net",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          },
+          {
+            "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
+            "host": "static.hotjar.com",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Hotjar",
+            "category": "session-replay"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Google Analytics",
+            "category": "analytics"
+          },
+          {
+            "name": "_fbp",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          }
+        ]
+      },
+      {
+        "pass": "after-refuse",
+        "interaction": "clicked",
+        "clickedLabel": "Refuse all",
+        "requests": [
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
+            "host": "www.googletagmanager.com",
+            "resourceType": "script",
+            "atMs": 549,
+            "thirdParty": true,
+            "vendor": "Google Tag Manager",
+            "category": "tag-manager"
+          },
+          {
+            "url": "https://connect.facebook.net/en_US/fbevents.js",
+            "host": "connect.facebook.net",
+            "resourceType": "script",
+            "atMs": 549,
+            "thirdParty": true,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          },
+          {
+            "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
+            "host": "static.hotjar.com",
+            "resourceType": "script",
+            "atMs": 550,
+            "thirdParty": true,
+            "vendor": "Hotjar",
+            "category": "session-replay"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Google Analytics",
+            "category": "analytics"
+          },
+          {
+            "name": "_fbp",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          }
+        ]
+      },
+      {
+        "pass": "after-accept",
+        "interaction": "clicked",
+        "clickedLabel": "Accept all",
+        "requests": [
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
+            "host": "www.googletagmanager.com",
+            "resourceType": "script",
+            "atMs": 660,
+            "thirdParty": true,
+            "vendor": "Google Tag Manager",
+            "category": "tag-manager"
+          },
+          {
+            "url": "https://connect.facebook.net/en_US/fbevents.js",
+            "host": "connect.facebook.net",
+            "resourceType": "script",
+            "atMs": 660,
+            "thirdParty": true,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          },
+          {
+            "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
+            "host": "static.hotjar.com",
+            "resourceType": "script",
+            "atMs": 660,
+            "thirdParty": true,
+            "vendor": "Hotjar",
+            "category": "session-replay"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Google Analytics",
+            "category": "analytics"
+          },
+          {
+            "name": "_fbp",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "url": "/demo/leaky/privacy.html",
+    "text": "Privacy policy Last updated 3 November 2026. Tablemate is a demo site built for testing; it is not a real company. What we collect When you join the waiting list we store your email address so we can tell you when Tablemate launches. Cookies and tracking We do not use any tracking technologies until you give your consent. If you accept, we use Google Analytics to understand how many people visit the site. You can refuse all non-essential cookies with one click and the site will work the same way. Sharing We never share your data with third parties. We do not sell personal data and we do not use it for advertising. Your rights You can ask us to delete your email address at any time by writing to hello@tablemate.example. Back to the site",
+    "mode": "rules-only",
+    "claims": [],
+    "droppedClaims": 0,
+    "vendorsMentioned": [
+      "Google Analytics"
+    ]
+  },
+  "rows": [
+    {
+      "id": "pre-consent-tracking",
+      "rule": "pre-consent-tracking",
+      "highStakes": true,
+      "vendors": [
+        "Meta Pixel",
+        "Google Analytics",
+        "Google Tag Manager",
+        "Hotjar"
+      ],
+      "observed": {
+        "pass": "no-click",
+        "requests": [
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
+            "host": "www.googletagmanager.com",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Google Tag Manager",
+            "category": "tag-manager"
+          },
+          {
+            "url": "https://connect.facebook.net/en_US/fbevents.js",
+            "host": "connect.facebook.net",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          },
+          {
+            "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
+            "host": "static.hotjar.com",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Hotjar",
+            "category": "session-replay"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Google Analytics",
+            "category": "analytics"
+          },
+          {
+            "name": "_fbp",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          }
+        ]
+      },
+      "against": [],
+      "covering": [],
+      "note": "These loaded before any click on the page."
+    },
+    {
+      "id": "tracking-after-refusal",
+      "rule": "tracking-after-refusal",
+      "highStakes": true,
+      "vendors": [
+        "Meta Pixel",
+        "Google Analytics",
+        "Google Tag Manager",
+        "Hotjar"
+      ],
+      "observed": {
+        "pass": "after-refuse",
+        "requests": [
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
+            "host": "www.googletagmanager.com",
+            "resourceType": "script",
+            "atMs": 549,
+            "thirdParty": true,
+            "vendor": "Google Tag Manager",
+            "category": "tag-manager"
+          },
+          {
+            "url": "https://connect.facebook.net/en_US/fbevents.js",
+            "host": "connect.facebook.net",
+            "resourceType": "script",
+            "atMs": 549,
+            "thirdParty": true,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          },
+          {
+            "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
+            "host": "static.hotjar.com",
+            "resourceType": "script",
+            "atMs": 550,
+            "thirdParty": true,
+            "vendor": "Hotjar",
+            "category": "session-replay"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Google Analytics",
+            "category": "analytics"
+          },
+          {
+            "name": "_fbp",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          }
+        ]
+      },
+      "against": [],
+      "covering": [],
+      "note": "These were present after I clicked \"Refuse all\" in a fresh browser."
+    },
+    {
+      "id": "vendor-not-in-policy",
+      "rule": "vendor-not-in-policy",
+      "highStakes": false,
+      "vendors": [
+        "Meta Pixel",
+        "Google Tag Manager",
+        "Hotjar"
+      ],
+      "observed": {
+        "pass": "after-accept",
+        "requests": [
+          {
+            "url": "https://connect.facebook.net/en_US/fbevents.js",
+            "host": "connect.facebook.net",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          },
+          {
+            "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
+            "host": "www.googletagmanager.com",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Google Tag Manager",
+            "category": "tag-manager"
+          },
+          {
+            "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
+            "host": "static.hotjar.com",
+            "resourceType": "script",
+            "atMs": 528,
+            "thirdParty": true,
+            "vendor": "Hotjar",
+            "category": "session-replay"
+          }
+        ],
+        "cookies": [
+          {
+            "name": "_fbp",
+            "domain": "demo-site.example",
+            "thirdParty": false,
+            "vendor": "Meta Pixel",
+            "category": "advertising"
+          }
+        ]
+      },
+      "against": [],
+      "covering": [],
+      "note": "I searched your policy for these names and common alternatives and did not find them. They were seen in at least one of the three visits."
+    }
+  ],
+  "usage": [],
+  "cached": true
+}

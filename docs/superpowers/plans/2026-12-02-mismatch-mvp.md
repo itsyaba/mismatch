@@ -160,7 +160,7 @@ export interface Decision { rowId: string; choice: DecisionChoice; reason: strin
 - Test: `src/lib/match/match.test.ts`
 
 **Interfaces:**
-- Produces: `buildRows(observation: Observation, policy: PolicyDoc): EvidenceRow[]` — rules, in this output order:
+- Produces: `buildRows(observation: Observation, policy: PolicyDoc): EvidenceRow[]` — **revised during build: one row per rule, not per vendor (`EvidenceRow.vendors: string[]`, `id` = rule), so the founder rules on two or three rows as the spec requires.** Rules, in this output order:
   1. `pre-consent-tracking` (high stakes): one row per vendor with a `NON_ESSENTIAL` third-party request or cookie in the `no-click` pass. `against` = claims of type `no-tracking` and `tracking-only-after-consent`; `covering` = `uses-analytics` for analytics vendors, `uses-advertising` for advertising vendors.
   2. `tracking-after-refusal` (high stakes): same per vendor for the `after-refuse` pass, only when that pass has `interaction: "clicked"`. `against` adds `can-refuse` claims.
   3. `no-refuse-option` (high stakes): one row when `bannerDetected` and the refuse pass is `not-found`, or when there is no banner and rule 1 produced rows.
