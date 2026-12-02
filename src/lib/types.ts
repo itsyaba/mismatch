@@ -88,13 +88,17 @@ export type RuleId =
   | "vendor-not-in-policy"
   | "policy-not-found";
 
+/** One row of evidence. There is at most one row per rule, so the founder rules on a handful of rows. */
 export interface EvidenceRow {
-  id: string;
+  id: RuleId;
   rule: RuleId;
   highStakes: boolean;
-  vendor: string | null;
+  /** Recognised vendors involved, most requests first. */
+  vendors: string[];
   observed: { pass: PassName; requests: RequestObs[]; cookies: CookieObs[] } | null;
+  /** Policy statements the observation appears to contradict. */
   against: Claim[];
+  /** Policy statements that could be read as covering the observation. */
   covering: Claim[];
   note: string;
 }
