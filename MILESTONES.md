@@ -10,10 +10,10 @@ Status key: `done` · `in progress` · `to do` · `needs a person` (cannot be do
 | 2 | Scanning engine | done |
 | 3 | Policy reading | done |
 | 4 | Evidence pipeline and API | done |
-| 5 | Interface | to do |
-| 6 | Decision record | to do |
-| 7 | Reliability and run details | to do |
-| 8 | Submission documents | to do |
+| 5 | Interface | done |
+| 6 | Decision record | done |
+| 7 | Reliability and run details | done |
+| 8 | Submission documents | done |
 | 9 | Deployment | needs a person |
 | 10 | Real-model check | needs a person |
 | 11 | Stopwatch test with real founders | needs a person |
@@ -43,6 +43,7 @@ Status key: `done` · `in progress` · `to do` · `needs a person` (cannot be do
 
 ## 3. Policy reading — done
 
+- [x] When no model answers, statements are found with fixed word patterns and labelled as such (`findClaimsByRules`)
 - [x] Find the privacy policy link, English or French (`src/lib/policy/find.ts`)
 - [x] Search the policy for vendor names and aliases without a model (`src/lib/policy/vendors.ts`)
 - [x] Free-provider chain: Groq → Gemini → Cloudflare Workers AI → OpenRouter, with a budget of 4 calls and about 12,000 tokens per run (`src/lib/llm`)
@@ -59,45 +60,45 @@ Status key: `done` · `in progress` · `to do` · `needs a person` (cannot be do
 
 **Done when:** a live scan and both sample runs return evidence rows through the API. Verified locally.
 
-## 5. Interface — to do
+## 5. Interface — done
 
-- [ ] Visual direction and tokens (type, colour, spacing) in `globals.css`
-- [ ] Start screen: address field, ownership confirmation, two sample links
-- [ ] Commit screen: four predictions, shown while the scan runs
-- [ ] Evidence screen: recap line, then three columns per row — You said / Your policy says / Your site did
-- [ ] Policy quotes rendered from the policy text by offset, expandable to the surrounding paragraph
-- [ ] Decide: one of four choices plus a written reason on each high-stakes row; the rest marked "Not reviewed"
-- [ ] Error and partial states: scan failed, address refused, pass incomplete, policy not found, policy not parsed
-- [ ] Works at 375 px, keyboard-operable, visible focus, reduced-motion respected
-- [ ] `compareCommitment` logic with tests (`src/lib/recap.ts`)
+- [x] Visual direction and tokens (type, colour, spacing) in `globals.css`
+- [x] Start screen: address field, ownership confirmation, two sample links
+- [x] Commit screen: four predictions, shown while the scan runs
+- [x] Evidence screen: recap line, then three columns per row — You said / Your policy says / Your site did
+- [x] Policy quotes rendered from the policy text by offset, expandable to the surrounding paragraph
+- [x] Decide: one of four choices plus a written reason on each high-stakes row; the rest marked "Not reviewed"
+- [x] Error and partial states: scan failed, address refused, pass incomplete, policy not found, policy not parsed
+- [x] Works at 375 px, keyboard-operable, visible focus, reduced-motion respected
+- [x] `compareCommitment` logic with tests (`src/lib/recap.ts`)
 
-**Done when:** both sample sites can be walked from address to decisions in a browser with no console errors, at desktop and phone widths.
+**Done when:** both sample sites can be walked from address to decisions in a browser with no console errors, at desktop and phone widths. Verified with a scripted walk at 1360 px and 375 px; not yet checked by a person with a keyboard or screen reader.
 
-## 6. Decision record — to do
+## 6. Decision record — done
 
-- [ ] `buildRecord` produces a Markdown record: predictions vs observations, decisions with reasons and quoted policy text, rows not reviewed, how the run was produced
-- [ ] Download button on the decide screen
-- [ ] Tests, including that the word "compliant" never appears
+- [x] `buildRecord` produces a Markdown record: predictions vs observations, decisions with reasons and quoted policy text, rows not reviewed, how the run was produced
+- [x] Download button on the decide screen
+- [x] Tests, including that the word "compliant" never appears
 
 **Done when:** the downloaded file for the leaky sample reads as a usable to-do list.
 
-## 7. Reliability and run details — to do
+## 7. Reliability and run details — done
 
-- [ ] Run details panel: provider, model and tokens per call, cached or fresh, discarded statements, pass errors
-- [ ] Where the scan ran from is stated in the result
-- [ ] `next build` succeeds
+- [x] Run details panel: provider, model and tokens per call, cached or fresh, discarded statements, pass errors
+- [x] Where the scan ran from is stated in the result
+- [x] `next build` succeeds
 
 **Done when:** a judge can see what the agent spent and what failed without opening the code.
 
-## 8. Submission documents — to do
+## 8. Submission documents — done
 
-- [ ] `README.md`: what it does, install, free keys, run, test
-- [ ] `docs/architecture.md` with a diagram
-- [ ] `docs/ai-disclosure.md` (models, plans, calls per run, and that Claude Code was used to build it)
-- [ ] `docs/human-judgment.md`
-- [ ] `docs/responsible-ai.md`
-- [ ] `docs/stopwatch-protocol.md`
-- [ ] `docs/time-saved-report.md` as a template; numbers go in only after real people are timed
+- [x] `README.md`: what it does, install, free keys, run, test
+- [x] `docs/architecture.md` with a diagram
+- [x] `docs/ai-disclosure.md` (models, plans, calls per run, and that Claude Code was used to build it)
+- [x] `docs/human-judgment.md`
+- [x] `docs/responsible-ai.md`
+- [x] `docs/stopwatch-protocol.md`
+- [x] `docs/time-saved-report.md` as a template; numbers go in only after real people are timed
 
 **Done when:** every mandatory Devpost item has a file, with nothing invented.
 
