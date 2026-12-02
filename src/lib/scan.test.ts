@@ -57,12 +57,13 @@ describe("runScan", () => {
     expect(result.cached).toBe(false);
   });
 
-  it("still reports observations when no model is available", async () => {
+  it("still reports observations and pattern-found statements when no model is available", async () => {
     const result = await runScan(`${server.origin}/demo/leaky/`, { chain: new LlmChain([provider(null)]), observe });
     expect(result.policy.mode).toBe("rules-only");
-    expect(result.policy.claims).toEqual([]);
+    expect(result.usage.every((call) => !call.ok)).toBe(true);
     expect(result.rows.map((row) => row.rule)).toContain("vendor-not-in-policy");
-    expect(result.rows[0].against).toEqual([]);
+    const quoted = result.rows[0].against.map((claim) => result.policy.text.slice(claim.start, claim.end));
+    expect(quoted).toEqual(["We do not use any tracking technologies until you give your consent."]);
   });
 
   it("finds nothing to report on the careful demo site", async () => {

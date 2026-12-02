@@ -54,7 +54,7 @@ export async function runScan(url: string, deps: ScanDeps = {}): Promise<ScanRes
       observeSite(url, { ...deps.observe, browser }),
       readPolicy(policyContext, url, chain),
     ]);
-    return { observation, policy, rows: buildRows(observation, policy), usage: chain.usage, cached: false };
+    return { observation, policy, rows: buildRows(observation, policy), usage: chain.usage, cached: false, ranFrom: process.env.VERCEL_REGION ?? "a local computer" };
   } finally {
     await browser.close().catch(() => undefined);
   }

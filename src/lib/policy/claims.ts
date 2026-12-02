@@ -67,25 +67,69 @@ function parseJson(raw: string): unknown {
   }
 }
 
+const NEGATION = /\b(do not|don't|does not|doesn't|never|no longer|will not|won't|ne\b[^.]{0,40}\b(pas|jamais|aucun)|aucun|jamais)\b/i;
+const TRACKING = /track|cookie|analytic|measurement|pixel|traceur|mesure d'audience|suivi/i;
+const CONDITION = /\b(until|unless|only after|only once|only when|only if|once you|after you|before you|with your consent|without your consent|qu'après|après (votre|avoir)|sans votre|avec votre)\b/i;
+const CONSENT = /consent|accept|agree|opt[- ]in|permission|accord/i;
+const SHARING = /\b(share|sell|send|disclose|transfer|pass)\w*\b|partag|vend|transm|communiqu/i;
+const OTHERS = /third[- ]part|other compan|any other company|anyone else|advertisers|\btiers\b|partenaires/i;
+const REFUSE = /\b(refuse|reject|decline|opt[- ]?out|withdraw)\w*\b|refus/i;
+const WE_USE = /\b(we use|we rely on|we work with|our site uses|this site uses|nous utilisons|ce site utilise)\b/i;
+const ANALYTICS = /analytic|audience measurement|visitor measurement|statistics|mesure d'audience|statistiques/i;
+const ADVERTISING = /advertis|retarget|remarketing|marketing (cookie|pixel)|publicit/i;
+
+function typesOf(sentence: string): ClaimType[] {
+  const types: ClaimType[] = [];
+  const negated = NEGATION.test(sentence);
+  const conditional = CONDITION.test(sentence) && CONSENT.test(sentence);
+  if (TRACKING.test(sentence) && conditional) types.push("tracking-only-after-consent");
+  else if (TRACKING.test(sentence) && negated && !SHARING.test(sentence)) types.push("no-tracking");
+  if (negated && SHARING.test(sentence) && OTHERS.test(sentence)) types.push("no-third-party-sharing");
+  if (REFUSE.test(sentence) && (TRACKING.test(sentence) || /banner|bandeau/i.test(sentence))) types.push("can-refuse");
+  if (WE_USE.test(sentence) && !negated) {
+    if (ANALYTICS.test(sentence)) types.push("uses-analytics");
+    if (ADVERTISING.test(sentence)) types.push("uses-advertising");
+  }
+  return types;
+}
+
+/**
+ * Finds statements with fixed word patterns, for runs where no model answered. It reads one sentence
+ * at a time, so it misses anything phrased unusually; the interface says so wherever these are shown.
+ */
+export function findClaimsByRules(text: string): Claim[] {
+  const claims: Claim[] = [];
+  for (const match of text.matchAll(/[^.!?\n]+[.!?]*/g)) {
+    const raw = match[0];
+    const lead = raw.length - raw.trimStart().length;
+    const sentence = raw.trim();
+    if (sentence.length < 15 || sentence.length > 600) continue;
+    const start = match.index + lead;
+    for (const type of typesOf(sentence)) claims.push({ type, start, end: start + sentence.length });
+  }
+  return claims;
+}
+
 export interface ExtractedClaims {
   claims: Claim[];
   /** Statements the model returned whose words are not in the policy. */
   dropped: number;
+  /** "rules-only" means no model answered and the statements come from fixed word patterns. */
   mode: "llm" | "rules-only";
 }
 
 /**
  * Asks a model for the policy's statements, then keeps only those whose quote exists in the policy.
- * Any failure (no provider, budget spent, unreadable answer) yields rules-only mode, never an error.
+ * Any failure (no provider, budget spent, unreadable answer) falls back to fixed word patterns, never an error.
  */
 export async function extractClaims(text: string, chain: LlmChain): Promise<ExtractedClaims> {
   const passages = selectPassages(text);
-  if (!passages) return { claims: [], dropped: 0, mode: "rules-only" };
+  if (!passages) return { claims: findClaimsByRules(text), dropped: 0, mode: "rules-only" };
 
   const answer = await chain.complete("extract-policy-claims", SYSTEM, `Policy text:\n"""\n${passages}\n"""`);
-  if (answer === null) return { claims: [], dropped: 0, mode: "rules-only" };
+  if (answer === null) return { claims: findClaimsByRules(text), dropped: 0, mode: "rules-only" };
   const parsed = ResponseSchema.safeParse(parseJson(answer));
-  if (!parsed.success) return { claims: [], dropped: 0, mode: "rules-only" };
+  if (!parsed.success) return { claims: findClaimsByRules(text), dropped: 0, mode: "rules-only" };
 
   const claims: Claim[] = [];
   let dropped = 0;

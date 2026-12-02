@@ -119,6 +119,8 @@ export interface ScanResult {
   rows: EvidenceRow[];
   usage: LlmCall[];
   cached: boolean;
+  /** Where the browser ran. Some sites show a consent banner only to visitors in certain countries. */
+  ranFrom: string;
 }
 
 export type Belief = "nothing" | "analytics" | "ads-or-more" | "not-sure";

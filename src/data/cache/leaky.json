@@ -2,7 +2,7 @@
   "observation": {
     "url": "/demo/leaky/",
     "finalUrl": "/demo/leaky/",
-    "scannedAt": "2026-12-02T21:02:58.097Z",
+    "scannedAt": "2026-12-02T21:28:09.753Z",
     "bannerDetected": true,
     "passes": [
       {
@@ -13,7 +13,7 @@
             "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
             "host": "www.googletagmanager.com",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Google Tag Manager",
             "category": "tag-manager"
@@ -22,7 +22,7 @@
             "url": "https://connect.facebook.net/en_US/fbevents.js",
             "host": "connect.facebook.net",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Meta Pixel",
             "category": "advertising"
@@ -31,7 +31,7 @@
             "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
             "host": "static.hotjar.com",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Hotjar",
             "category": "session-replay"
@@ -63,7 +63,7 @@
             "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
             "host": "www.googletagmanager.com",
             "resourceType": "script",
-            "atMs": 549,
+            "atMs": 228,
             "thirdParty": true,
             "vendor": "Google Tag Manager",
             "category": "tag-manager"
@@ -72,7 +72,7 @@
             "url": "https://connect.facebook.net/en_US/fbevents.js",
             "host": "connect.facebook.net",
             "resourceType": "script",
-            "atMs": 549,
+            "atMs": 228,
             "thirdParty": true,
             "vendor": "Meta Pixel",
             "category": "advertising"
@@ -81,7 +81,7 @@
             "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
             "host": "static.hotjar.com",
             "resourceType": "script",
-            "atMs": 550,
+            "atMs": 228,
             "thirdParty": true,
             "vendor": "Hotjar",
             "category": "session-replay"
@@ -113,7 +113,7 @@
             "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
             "host": "www.googletagmanager.com",
             "resourceType": "script",
-            "atMs": 660,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Google Tag Manager",
             "category": "tag-manager"
@@ -122,7 +122,7 @@
             "url": "https://connect.facebook.net/en_US/fbevents.js",
             "host": "connect.facebook.net",
             "resourceType": "script",
-            "atMs": 660,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Meta Pixel",
             "category": "advertising"
@@ -131,7 +131,7 @@
             "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
             "host": "static.hotjar.com",
             "resourceType": "script",
-            "atMs": 660,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Hotjar",
             "category": "session-replay"
@@ -158,9 +158,30 @@
   },
   "policy": {
     "url": "/demo/leaky/privacy.html",
-    "text": "Privacy policy Last updated 3 November 2026. Tablemate is a demo site built for testing; it is not a real company. What we collect When you join the waiting list we store your email address so we can tell you when Tablemate launches. Cookies and tracking We do not use any tracking technologies until you give your consent. If you accept, we use Google Analytics to understand how many people visit the site. You can refuse all non-essential cookies with one click and the site will work the same way. Sharing We never share your data with third parties. We do not sell personal data and we do not use it for advertising. Your rights You can ask us to delete your email address at any time by writing to hello@tablemate.example. Back to the site",
+    "text": "Privacy policy\nLast updated 3 November 2026. Tablemate is a demo site built for testing; it is not a real company.\nWhat we collect\nWhen you join the waiting list we store your email address so we can tell you when Tablemate launches.\nCookies and tracking\nWe do not use any tracking technologies until you give your consent. If you accept, we use Google Analytics to understand how many people visit the site.\nYou can refuse all non-essential cookies with one click and the site will work the same way.\nSharing\nWe never share your data with third parties. We do not sell personal data and we do not use it for advertising.\nYour rights\nYou can ask us to delete your email address at any time by writing to hello@tablemate.example.\nBack to the site",
     "mode": "rules-only",
-    "claims": [],
+    "claims": [
+      {
+        "type": "tracking-only-after-consent",
+        "start": 255,
+        "end": 323
+      },
+      {
+        "type": "uses-analytics",
+        "start": 324,
+        "end": 408
+      },
+      {
+        "type": "can-refuse",
+        "start": 409,
+        "end": 501
+      },
+      {
+        "type": "no-third-party-sharing",
+        "start": 510,
+        "end": 554
+      }
+    ],
     "droppedClaims": 0,
     "vendorsMentioned": [
       "Google Analytics"
@@ -184,7 +205,7 @@
             "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
             "host": "www.googletagmanager.com",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Google Tag Manager",
             "category": "tag-manager"
@@ -193,7 +214,7 @@
             "url": "https://connect.facebook.net/en_US/fbevents.js",
             "host": "connect.facebook.net",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Meta Pixel",
             "category": "advertising"
@@ -202,7 +223,7 @@
             "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
             "host": "static.hotjar.com",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Hotjar",
             "category": "session-replay"
@@ -225,8 +246,20 @@
           }
         ]
       },
-      "against": [],
-      "covering": [],
+      "against": [
+        {
+          "type": "tracking-only-after-consent",
+          "start": 255,
+          "end": 323
+        }
+      ],
+      "covering": [
+        {
+          "type": "uses-analytics",
+          "start": 324,
+          "end": 408
+        }
+      ],
       "note": "These loaded before any click on the page."
     },
     {
@@ -246,7 +279,7 @@
             "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
             "host": "www.googletagmanager.com",
             "resourceType": "script",
-            "atMs": 549,
+            "atMs": 228,
             "thirdParty": true,
             "vendor": "Google Tag Manager",
             "category": "tag-manager"
@@ -255,7 +288,7 @@
             "url": "https://connect.facebook.net/en_US/fbevents.js",
             "host": "connect.facebook.net",
             "resourceType": "script",
-            "atMs": 549,
+            "atMs": 228,
             "thirdParty": true,
             "vendor": "Meta Pixel",
             "category": "advertising"
@@ -264,7 +297,7 @@
             "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
             "host": "static.hotjar.com",
             "resourceType": "script",
-            "atMs": 550,
+            "atMs": 228,
             "thirdParty": true,
             "vendor": "Hotjar",
             "category": "session-replay"
@@ -287,8 +320,25 @@
           }
         ]
       },
-      "against": [],
-      "covering": [],
+      "against": [
+        {
+          "type": "tracking-only-after-consent",
+          "start": 255,
+          "end": 323
+        },
+        {
+          "type": "can-refuse",
+          "start": 409,
+          "end": 501
+        }
+      ],
+      "covering": [
+        {
+          "type": "uses-analytics",
+          "start": 324,
+          "end": 408
+        }
+      ],
       "note": "These were present after I clicked \"Refuse all\" in a fresh browser."
     },
     {
@@ -307,7 +357,7 @@
             "url": "https://connect.facebook.net/en_US/fbevents.js",
             "host": "connect.facebook.net",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Meta Pixel",
             "category": "advertising"
@@ -316,7 +366,7 @@
             "url": "https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000",
             "host": "www.googletagmanager.com",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Google Tag Manager",
             "category": "tag-manager"
@@ -325,7 +375,7 @@
             "url": "https://static.hotjar.com/c/hotjar-0000000.js?sv=6",
             "host": "static.hotjar.com",
             "resourceType": "script",
-            "atMs": 528,
+            "atMs": 239,
             "thirdParty": true,
             "vendor": "Hotjar",
             "category": "session-replay"
@@ -341,11 +391,18 @@
           }
         ]
       },
-      "against": [],
+      "against": [
+        {
+          "type": "no-third-party-sharing",
+          "start": 510,
+          "end": 554
+        }
+      ],
       "covering": [],
       "note": "I searched your policy for these names and common alternatives and did not find them. They were seen in at least one of the three visits."
     }
   ],
   "usage": [],
-  "cached": true
+  "cached": true,
+  "ranFrom": "a local computer"
 }

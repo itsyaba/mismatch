@@ -2,7 +2,7 @@
   "observation": {
     "url": "/demo/careful/",
     "finalUrl": "/demo/careful/",
-    "scannedAt": "2026-12-02T21:03:05.132Z",
+    "scannedAt": "2026-12-02T21:28:16.847Z",
     "bannerDetected": true,
     "passes": [
       {
@@ -27,7 +27,7 @@
             "url": "https://plausible.io/js/script.js",
             "host": "plausible.io",
             "resourceType": "script",
-            "atMs": 3510,
+            "atMs": 3795,
             "thirdParty": true,
             "vendor": "Plausible",
             "category": "analytics"
@@ -39,9 +39,25 @@
   },
   "policy": {
     "url": "/demo/careful/privacy.html",
-    "text": "Privacy policy Last updated 3 November 2026. Shelfwise is a demo site built for testing; it is not a real company. What we collect When you join the waiting list we store your email address so we can tell you when Shelfwise launches. Cookies and tracking Audience measurement runs only after you click \"Accept all\" on the cookie banner. We use Plausible for this, and nothing else. If you click \"Refuse all\", no measurement script is loaded. Sharing Apart from Plausible, we do not send your data to any other company. Back to the site",
+    "text": "Privacy policy\nLast updated 3 November 2026. Shelfwise is a demo site built for testing; it is not a real company.\nWhat we collect\nWhen you join the waiting list we store your email address so we can tell you when Shelfwise launches.\nCookies and tracking\nAudience measurement runs only after you click \"Accept all\" on the cookie banner. We use Plausible for this, and nothing else.\nIf you click \"Refuse all\", no measurement script is loaded.\nSharing\nApart from Plausible, we do not send your data to any other company.\nBack to the site",
     "mode": "rules-only",
-    "claims": [],
+    "claims": [
+      {
+        "type": "tracking-only-after-consent",
+        "start": 255,
+        "end": 336
+      },
+      {
+        "type": "can-refuse",
+        "start": 382,
+        "end": 441
+      },
+      {
+        "type": "no-third-party-sharing",
+        "start": 450,
+        "end": 518
+      }
+    ],
     "droppedClaims": 0,
     "vendorsMentioned": [
       "Plausible"
@@ -49,5 +65,6 @@
   },
   "rows": [],
   "usage": [],
-  "cached": true
+  "cached": true,
+  "ranFrom": "a local computer"
 }

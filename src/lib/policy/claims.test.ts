@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LlmChain } from "../llm/chain";
 import type { Provider } from "../llm/providers";
-import { extractClaims, selectPassages } from "./claims";
+import { extractClaims, findClaimsByRules, selectPassages } from "./claims";
 import { locateQuote } from "./verify";
 
 const POLICY =
@@ -82,5 +82,39 @@ describe("extractClaims", () => {
   it("accepts an empty list as a real answer", async () => {
     const result = await extractClaims(POLICY, chainSaying('{"claims":[]}'));
     expect(result).toEqual({ claims: [], dropped: 0, mode: "llm" });
+  });
+});
+
+describe("findClaimsByRules", () => {
+  const typed = (text: string) => findClaimsByRules(text).map((claim) => [claim.type, text.slice(claim.start, claim.end)]);
+
+  it("finds the consent and sharing statements word for word", () => {
+    expect(typed(POLICY)).toEqual([
+      ["tracking-only-after-consent", "We do not use any tracking technologies until you give your consent."],
+      ["no-third-party-sharing", "We never share your data with third parties."],
+    ]);
+  });
+  it("tells a flat denial from a conditional one", () => {
+    expect(typed("This site does not use cookies or trackers of any kind.")).toEqual([
+      ["no-tracking", "This site does not use cookies or trackers of any kind."],
+    ]);
+  });
+  it("finds named uses and the option to refuse", () => {
+    const types = (text: string) => findClaimsByRules(text).map((claim) => claim.type);
+    expect(types("We use Google Analytics for audience measurement.")).toEqual(["uses-analytics"]);
+    expect(types("We do not use advertising cookies on this site.")).not.toContain("uses-advertising");
+    expect(types("You can refuse all non-essential cookies from the banner.")).toContain("can-refuse");
+  });
+  it("reads French", () => {
+    const types = findClaimsByRules("Nous ne partageons jamais vos données avec des tiers. Les traceurs ne sont déposés qu'après votre consentement.").map((c) => c.type);
+    expect(types).toEqual(["no-third-party-sharing", "tracking-only-after-consent"]);
+  });
+  it("says nothing about unrelated text", () => {
+    expect(findClaimsByRules("Contact us by post. Our office is closed on Sundays.")).toEqual([]);
+  });
+  it("is what a run without a model returns", async () => {
+    const result = await extractClaims(POLICY, chainSaying(new Error("HTTP 429")));
+    expect(result.mode).toBe("rules-only");
+    expect(result.claims).toHaveLength(2);
   });
 });

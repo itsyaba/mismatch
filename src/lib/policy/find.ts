@@ -32,5 +32,10 @@ export async function fetchPolicyText(page: Page, policyUrl: string): Promise<st
   await page.goto(policyUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
   await page.waitForLoadState("load", { timeout: 5000 }).catch(() => undefined);
   const text = await page.evaluate(() => document.body?.innerText ?? "");
-  return text.replace(/\s+/g, " ").trim().slice(0, MAX_POLICY_CHARS);
+  // Line breaks are kept so a heading is never read as the start of the sentence under it.
+  return text
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ ?\n[ \n]*/g, "\n")
+    .trim()
+    .slice(0, MAX_POLICY_CHARS);
 }
