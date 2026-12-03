@@ -13,7 +13,9 @@
     "build-cache": "tsx scripts/build-cache.ts"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@sparticuz/chromium": "^158.0.0",
+    "motion": "^14.14.0",
     "next": "16.4.6",
     "playwright-core": "^1.65.2",
     "react": "19.3.0",

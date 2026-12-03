@@ -1,6 +1,6 @@
 import type { Browser, BrowserContext, Page } from "playwright-core";
 import { classifyCookie, classifyHost, isThirdParty } from "../trackers/classify";
-import type { CookieObs, Observation, PassName, PassResult, RequestObs } from "../types";
+import type { CookieObs, Observation, PassName, PassResult, RequestObs, ScanEvent } from "../types";
 import { findConsentButton, type ConsentIntent } from "./banner";
 import { launchBrowser } from "./browser";
 
@@ -13,6 +13,10 @@ export interface ObserveOptions {
   bannerWaitMs?: number;
   /** Reuse an open browser instead of launching one. */
   browser?: Browser;
+  /** Called as things happen, for a live view of the run. */
+  onEvent?: (event: ScanEvent) => void;
+  /** Capture a picture of the page in each visit. */
+  screenshots?: boolean;
   /** Test hook: runs on each fresh context before navigation. */
   onContext?: (context: BrowserContext) => Promise<void>;
 }
@@ -68,11 +72,50 @@ async function runPass(
   const deadline = startedAt + opts.passTimeoutMs;
   const remaining = () => Math.max(0, deadline - Date.now());
 
+  const emit = (event: ScanEvent) => {
+    try {
+      opts.onEvent?.(event);
+    } catch {
+      // A listener that fails must not stop the scan.
+    }
+  };
+  let shot: string | undefined;
+  const capture = async (page: Page) => {
+    if (!opts.screenshots) return;
+    try {
+      const image = await page.screenshot({ type: "jpeg", quality: 50, scale: "css", timeout: 4000 });
+      shot = `data:image/jpeg;base64,${image.toString("base64")}`;
+      emit({ type: "shot", pass, image: shot });
+    } catch {
+      // No picture is not a failed visit.
+    }
+  };
+  let startHost = "";
+  try {
+    startHost = new URL(url).hostname;
+  } catch {
+    // Reported by the navigation below.
+  }
+  const announced = new Set<string>();
+
   try {
     if (opts.onContext) await opts.onContext(context);
     const page = await context.newPage();
+    emit({ type: "pass-start", pass });
     page.on("request", (request) => {
-      raw.push({ url: request.url(), resourceType: request.resourceType(), atMs: Date.now() - startedAt });
+      const atMs = Date.now() - startedAt;
+      raw.push({ url: request.url(), resourceType: request.resourceType(), atMs });
+      if (!opts.onEvent) return;
+      try {
+        const host = new URL(request.url()).hostname;
+        if (!isThirdParty(host, startHost)) return;
+        const known = classifyHost(host);
+        if (!known.vendor || announced.has(known.vendor)) return;
+        announced.add(known.vendor);
+        emit({ type: "hit", pass, vendor: known.vendor, category: known.category, host, atMs });
+      } catch {
+        // Not a web address.
+      }
     });
 
     // "load" never fires on some ad-heavy pages, so wait for the document, then give the rest a bounded chance.
@@ -83,12 +126,14 @@ async function runPass(
       error = "The page was still loading when the time limit was reached, so this pass may be incomplete.";
     }
     finalUrl = page.url();
+    await capture(page);
     const title = await page.title().catch(() => "");
     if (BOT_WALL.test(title)) {
       throw new Error("the site showed an automated-visitor check instead of the page, so nothing could be observed");
     }
     await page.waitForLoadState("load", { timeout: Math.max(1, Math.min(6000, remaining())) }).catch(() => undefined);
     await sleep(Math.min(opts.settleMs, remaining()));
+    await capture(page);
 
     if (intent) {
       const button = await waitForButton(page, intent, Math.min(opts.bannerWaitMs, remaining()));
@@ -106,7 +151,13 @@ async function runPass(
             error = `I found a button labelled "${button.label}" but could not click it.`;
           }
         }
-        if (interaction === "clicked") await sleep(Math.min(opts.settleMs, Math.max(remaining(), 1500)));
+        if (interaction === "clicked") {
+          emit({ type: "click", pass, label: button.label });
+          await sleep(Math.min(opts.settleMs, Math.max(remaining(), 1500)));
+          await capture(page);
+        }
+      } else {
+        emit({ type: "no-button", pass });
       }
     }
   } catch (cause) {
@@ -154,7 +205,8 @@ async function runPass(
   }));
 
   await context.close().catch(() => undefined);
-  return { result: { pass, interaction, clickedLabel, requests, cookies, error }, finalUrl };
+  emit({ type: "pass-done", pass, error });
+  return { result: { pass, interaction, clickedLabel, requests, cookies, error, shot }, finalUrl };
 }
 
 /**

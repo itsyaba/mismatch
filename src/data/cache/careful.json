@@ -2,7 +2,7 @@
   "observation": {
     "url": "/demo/careful/",
     "finalUrl": "/demo/careful/",
-    "scannedAt": "2026-12-02T21:28:16.847Z",
+    "scannedAt": "2026-12-03T06:39:09.411Z",
     "bannerDetected": true,
     "passes": [
       {
@@ -27,7 +27,7 @@
             "url": "https://plausible.io/js/script.js",
             "host": "plausible.io",
             "resourceType": "script",
-            "atMs": 3795,
+            "atMs": 10474,
             "thirdParty": true,
             "vendor": "Plausible",
             "category": "analytics"

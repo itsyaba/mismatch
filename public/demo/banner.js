@@ -10,11 +10,11 @@
   bar.setAttribute("role", "dialog");
   bar.setAttribute("aria-label", "Cookie consent");
   bar.style.cssText =
-    "position:fixed;left:0;right:0;bottom:0;padding:16px;background:#fff;border-top:1px solid #bbb;font:14px system-ui;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+    "position:fixed;left:24px;right:24px;bottom:24px;max-width:720px;margin:0 auto;padding:18px 20px;background:#fff;color:#17211b;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.22);font:15px system-ui;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
   bar.innerHTML =
     '<span style="flex:1;min-width:200px">We use cookies to measure visits.</span>' +
-    '<button id="demo-refuse" type="button">Refuse all</button>' +
-    '<button id="demo-accept" type="button">Accept all</button>';
+    '<button id="demo-refuse" type="button" style="padding:10px 16px;border:1px solid #c4d1c7;border-radius:10px;background:#fff;font:inherit">Refuse all</button>' +
+    '<button id="demo-accept" type="button" style="padding:10px 16px;border:0;border-radius:10px;background:#17211b;color:#fff;font:inherit">Accept all</button>';
 
   function close(choice) {
     localStorage.setItem("demo-consent", choice);

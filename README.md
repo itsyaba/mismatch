@@ -10,14 +10,14 @@ A student founder with a live landing page, a cookie banner they installed from 
 
 ## What it does
 
-1. The founder gives the address of their landing page and confirms it is theirs.
-2. While the scan runs, the founder **commits a prediction**: what loads before a click, what still runs after refusing, whether the policy names every tool, whether refusing takes one click.
-3. The agent loads the page three times in fresh browser profiles (no click, after clicking refuse, after clicking accept) and records every request to another company and every cookie.
-4. It finds the site's privacy policy and picks out its statements about tracking and consent. Every statement shown is cut from the policy text by position, so the founder reads the policy's own words.
-5. Fixed rules set the recordings beside the statements. Each difference is shown in three columns: **You said / Your policy says / Your site did**.
-6. The founder decides what to do about the two or three differences that matter most, with a written reason, and downloads a decision record. Anything they skip is listed as "Not reviewed".
+1. The founder pastes the address of their landing page.
+2. The agent opens the page in three fresh browsers at once (touching nothing, after clicking refuse, after clicking accept). The founder **watches it live**: real screenshots of their page, and each tracking tool appearing the moment it loads.
+3. While it runs, the founder makes one guess: how many companies get data before a visitor clicks.
+4. The report opens with one number, then a map of the companies receiving data with a three-position switch for the visitor's choice. Flipping it shows what refusing and accepting really change.
+5. Each finding is one plain sentence with the proof (script address, cookie), the sentence of the founder's own policy it contradicts (cut from the policy text by position, never rewritten), and a fix written from the scripts found on the page.
+6. The founder makes the call on each finding (fix it, keep it on purpose, or get advice) and downloads a fix plan with the snippets and a tools table for their policy.
 
-Mismatch gives no verdict and no score. It does not say whether a site meets the law.
+Mismatch gives no legal ruling and no score. It reports what one visit to one page recorded.
 
 ## Run it
 
@@ -30,7 +30,7 @@ cp .env.example .env.local   # optional: add free-tier keys
 pnpm dev
 ```
 
-Open http://localhost:3000. The two sample sites work with no keys at all.
+Open http://localhost:3000. The sample scan works with no keys at all. It is a real scan of a seeded page served by the app itself.
 
 | Command | What it does |
 |---|---|

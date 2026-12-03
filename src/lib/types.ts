@@ -47,7 +47,19 @@ export interface PassResult {
   requests: RequestObs[];
   cookies: CookieObs[];
   error?: string;
+  /** JPEG data URL of the page at the end of the visit. */
+  shot?: string;
 }
+
+/** What the scanner reports while it works, so the interface can show the run live. */
+export type ScanEvent =
+  | { type: "pass-start"; pass: PassName }
+  | { type: "hit"; pass: PassName; vendor: string; category: Category; host: string; atMs: number }
+  | { type: "shot"; pass: PassName; image: string }
+  | { type: "click"; pass: PassName; label: string }
+  | { type: "no-button"; pass: PassName }
+  | { type: "pass-done"; pass: PassName; error?: string }
+  | { type: "policy"; status: "found" | "not-found" | "read"; url?: string; statements?: number };
 
 export interface Observation {
   url: string;
@@ -144,3 +156,6 @@ export interface Decision {
   choice: DecisionChoice;
   reason: string;
 }
+
+/** What the founder decides to do about one finding. */
+export type Call = "fix" | "keep" | "ask";

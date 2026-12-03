@@ -11,7 +11,7 @@ Status key: `done` · `in progress` · `to do` · `needs a person` (cannot be do
 | 3 | Policy reading | done |
 | 4 | Evidence pipeline and API | done |
 | 5 | Interface | done |
-| 6 | Decision record | done |
+| 6 | Fix plan | done |
 | 7 | Reliability and run details | done |
 | 8 | Submission documents | done |
 | 9 | Deployment | needs a person |
@@ -60,27 +60,26 @@ Status key: `done` · `in progress` · `to do` · `needs a person` (cannot be do
 
 **Done when:** a live scan and both sample runs return evidence rows through the API. Verified locally.
 
-## 5. Interface — done
+## 5. Interface — done (rebuilt 3 Dec after the first version was rejected as plain, text-heavy and confusing)
 
-- [x] Visual direction and tokens (type, colour, spacing) in `globals.css`
-- [x] Start screen: address field, ownership confirmation, two sample links
-- [x] Commit screen: four predictions, shown while the scan runs
-- [x] Evidence screen: recap line, then three columns per row — You said / Your policy says / Your site did
-- [x] Policy quotes rendered from the policy text by offset, expandable to the surrounding paragraph
-- [x] Decide: one of four choices plus a written reason on each high-stakes row; the rest marked "Not reviewed"
-- [x] Error and partial states: scan failed, address refused, pass incomplete, policy not found, policy not parsed
-- [x] Works at 375 px, keyboard-operable, visible focus, reduced-motion respected
-- [x] `compareCommitment` logic with tests (`src/lib/recap.ts`)
+- [x] Dark theme, one accent colour for "data leaving the site", Bricolage Grotesque + Geist
+- [x] Home: address field, sample scan, animated map of a sample site
+- [x] Live scan: three browser windows with real screenshots and tools appearing as they load (streamed from the API)
+- [x] One optional guess while the scan runs
+- [x] Report: one headline number, map of companies with a three-position consent switch, screenshot per visit
+- [x] Findings in one plain sentence each: policy quote by offset, proof, fix steps with a copyable snippet, "Your call"
+- [x] Every tool as a card, with a table to copy into the policy
+- [x] Works at 375 px, reduced motion respected
 
-**Done when:** both sample sites can be walked from address to decisions in a browser with no console errors, at desktop and phone widths. Verified with a scripted walk at 1360 px and 375 px; not yet checked by a person with a keyboard or screen reader.
+**Done when:** the sample scan can be walked from address to downloaded plan with no console errors at desktop and phone widths. Verified with a scripted walk at 1440 px and 375 px; not yet checked by a person with a keyboard or screen reader.
 
-## 6. Decision record — done
+## 6. Fix plan — done
 
-- [x] `buildRecord` produces a Markdown record: predictions vs observations, decisions with reasons and quoted policy text, rows not reviewed, how the run was produced
-- [x] Download button on the decide screen
-- [x] Tests, including that the word "compliant" never appears
+- [x] `buildPlan` produces Markdown grouped by the founder's calls, with fix checklists, snippets, policy quotes and the tools table
+- [x] Download button in the report
+- [x] Tests, including that no ruling words appear
 
-**Done when:** the downloaded file for the leaky sample reads as a usable to-do list.
+**Done when:** the downloaded file for the sample reads as a usable to-do list.
 
 ## 7. Reliability and run details — done
 

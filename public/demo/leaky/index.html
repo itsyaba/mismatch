@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tablemate — split the bill without the maths</title>
-    <!-- Seeded demo site with known defects: trackers load before any consent choice,
+    <title>Tablemate: split the bill without the maths</title>
+    <!-- Seeded sample site with known defects: trackers load before any consent choice,
          and refusing changes nothing. Built by the Mismatch team; not a real company. -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-DEMO000"></script>
     <script async src="https://connect.facebook.net/en_US/fbevents.js"></script>
@@ -13,15 +13,48 @@
       document.cookie = "_ga=GA1.1.demo.demo; path=/; max-age=3600";
       document.cookie = "_fbp=fb.1.demo.demo; path=/; max-age=3600";
     </script>
-    <script src="/demo/banner.js"></script>
+    <script src="/demo/banner.js" data-on-accept="https://snap.licdn.com/li.lms-analytics/insight.min.js"></script>
     <style>
-      body { font: 17px/1.5 system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px 120px; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 17px/1.5 ui-sans-serif, system-ui, sans-serif; color: #17211b; background: #f3f7f1; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; }
+      .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+      .logo span { color: #1f9d55; }
+      nav a { margin-left: 28px; color: #48564d; text-decoration: none; font-size: 15px; }
+      main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; align-items: center; padding: 6vh 6vw 140px; }
+      h1 { margin: 0 0 18px; font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.04em; }
+      p.lead { max-width: 30em; margin: 0 0 28px; color: #48564d; font-size: 19px; }
+      form { display: flex; gap: 8px; max-width: 440px; }
+      input { flex: 1; padding: 14px 16px; border: 1px solid #c4d1c7; border-radius: 12px; font: inherit; background: #fff; }
+      form button { padding: 14px 22px; border: 0; border-radius: 12px; background: #17211b; color: #fff; font: inherit; font-weight: 600; }
+      .bill { padding: 28px; border-radius: 24px; background: #17211b; color: #eaf3ec; box-shadow: 0 30px 60px rgba(23, 33, 27, 0.25); transform: rotate(2deg); }
+      .bill h2 { margin: 0 0 16px; font-size: 15px; font-weight: 500; color: #9fb3a5; }
+      .row { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #2c3a31; }
+      .row b { color: #6fe3a0; }
+      footer { padding: 0 6vw 120px; font-size: 14px; }
+      footer a { color: #48564d; }
+      @media (max-width: 760px) { main { grid-template-columns: 1fr; } nav { display: none; } }
     </style>
   </head>
   <body>
-    <h1>Tablemate</h1>
-    <p>Split a restaurant bill between friends in ten seconds. Join the waiting list.</p>
-    <form><input type="email" placeholder="you@example.com" aria-label="Email" /> <button type="button">Join</button></form>
+    <header>
+      <div class="logo">table<span>mate</span></div>
+      <nav><a href="#">How it works</a><a href="#">Pricing</a><a href="#">For restaurants</a></nav>
+    </header>
+    <main>
+      <div>
+        <h1>Split the bill without the maths.</h1>
+        <p class="lead">Scan the receipt, tap what you ate, and everyone pays their share in ten seconds. Join the waiting list for the Paris launch.</p>
+        <form><input type="email" placeholder="you@example.com" aria-label="Email" /> <button type="button">Join the list</button></form>
+      </div>
+      <div class="bill" aria-hidden="true">
+        <h2>Chez Lucienne, table 12</h2>
+        <div class="row"><span>Inès</span><b>23,50 €</b></div>
+        <div class="row"><span>Malo</span><b>31,00 €</b></div>
+        <div class="row"><span>Soraya</span><b>19,80 €</b></div>
+        <div class="row"><span>You</span><b>27,40 €</b></div>
+      </div>
+    </main>
     <footer><p><a href="/demo/leaky/privacy.html">Privacy policy</a></p></footer>
   </body>
 </html>

@@ -3,7 +3,7 @@
 ```mermaid
 flowchart TD
     F[Founder] -->|address + ownership confirmation| G[Address guard<br/>public http/https only]
-    F -->|four predictions, before any result is shown| C[Commitment]
+    F -->|one guess while the scan runs| C[Guess]
     G --> O[Browser: three fresh profiles<br/>no click / refuse / accept]
     G --> P[Find and fetch the privacy policy]
     O --> T[Tracker list<br/>57 services, fixed rules]
@@ -17,9 +17,10 @@ flowchart TD
     T --> M[Matcher: fixed rules,<br/>one row per rule]
     V --> M
     C --> E
-    M --> E[Evidence screen<br/>You said / Your policy says / Your site did]
-    E -->|choice + written reason per row| H[Founder decides]
-    H --> X[Decision record .md<br/>undecided rows listed as Not reviewed]
+    O -.->|live events + screenshots, streamed| LV[Live scan view]
+    M --> E[Report: one number, map with consent switch,<br/>findings: Your policy says / Your site did / fix]
+    E -->|fix, keep or get advice, per finding| H[Founder decides]
+    H --> X[Fix plan .md with snippets<br/>undecided findings listed as Not decided yet]
 ```
 
 ## Where the model is used, and where it is not
@@ -31,6 +32,7 @@ flowchart TD
 | Finding statements in the policy | **Free-tier model**, one call | Policies are free prose in two languages |
 | Checking each statement exists | Code (`src/lib/policy/verify.ts`) | The model may not invent or reword a quote |
 | Pairing recordings with statements | Fixed rules (`src/lib/match`) | The comparison must be explainable |
+| Writing the fix snippet | Code (`src/lib/fixes.ts`), from the script addresses seen | A pasted fix must not be invented |
 | Deciding what to do | The founder | It is their site and their risk |
 
 The interface never displays text written by the model. A statement is stored as a type plus a start and end position in the fetched policy text, and the screen cuts the words out of that text.
@@ -54,9 +56,10 @@ src/lib/trackers   tool list and classifier
 src/lib/policy     find policy, name search, statement extraction, quote check
 src/lib/llm        provider chain and budget
 src/lib/match      fixed-rule matcher
-src/lib/recap.ts   prediction vs recording
-src/lib/record.ts  decision record
-src/app/api/scan   the one endpoint
-src/components     the three screens
+src/lib/report.ts  tools per visit, findings in plain sentences, policy table
+src/lib/fixes.ts   fix steps and snippets written from the scripts seen
+src/lib/plan.ts    downloadable fix plan
+src/app/api/scan   the one endpoint; streams progress, then the result
+src/components     home, live scan, report
 public/demo        two seeded sample sites
 ```

@@ -1,5 +1,5 @@
-import { Mismatch } from "@/components/Mismatch";
+import { App } from "@/components/App";
 
 export default function Page() {
-  return <Mismatch />;
+  return <App />;
 }

@@ -19,7 +19,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   advertising: "advertising",
   "session-replay": "session recording",
   social: "social or video embed",
-  "tag-manager": "tag manager, which loads other tools",
+  "tag-manager": "tag manager",
   cdn: "content delivery",
   fonts: "fonts",
   payment: "payments",

@@ -1,32 +1,33 @@
 # Human judgment
 
-The agent gathers evidence. The founder judges it. Four design choices make that real and not a click-through.
+The agent gathers evidence and drafts fixes. The founder decides. Four design choices keep that real.
 
-## 1. The founder commits before seeing anything
+## 1. A guess before the result
 
-While the scan runs, the founder answers four questions about their own site from memory. The result stays hidden until they have answered. The first thing they then see is their answers beside what the browser recorded, with each difference marked.
+While the three browsers run, the founder is asked one question: how many companies get data before a visitor clicks? It takes one tap and never blocks the scan. The report opens with the real number beside "You guessed N", and the guess is written into the fix plan.
 
-Why: a person shown an AI finding first tends to accept it. A person who has already written down their own answer has something to compare it with, and a difference they can see is one they are more likely to think about. This follows the research on cognitive forcing functions (Buçinca et al., 2021), which found that asking for the person's answer before showing the AI's reduced over-reliance.
+Why: a person shown a finding first tends to accept it. A person who has already committed to their own answer has something to compare it with. This follows the research on cognitive forcing functions (Buçinca et al., 2021). An earlier version asked four questions and held the result back until they were answered; the founder testing it found that annoying, so it was cut to one optional question.
 
-## 2. Evidence for and against, and no verdict
+## 2. Evidence side by side, no ruling
 
-Each row has three columns: what the founder said, what the policy says in its own words, and what the browser recorded. Policy statements are sorted into "cuts against" and "could cover". The words "compliant", "violation", "pass", "fail" and any score do not appear anywhere in the product; a test checks this for the record.
+Each finding shows "Your policy says" beside "Your site did". The policy side is the policy's own words, cut from the fetched text by position. The site side is the script address and cookies the browser recorded. The words "compliant", "violation" and "illegal" and any score never appear; a test checks this for the fix plan.
 
-Why: whether a difference matters depends on things the agent cannot know: whether the tool was added on purpose, whether the site has European visitors, what the founder's lawyer or school advisor would say.
+Why: whether a difference matters depends on things the agent cannot know: whether the tool was added on purpose, who the visitors are, what an advisor would say.
 
-## 3. The decision needs a reason
+## 3. The founder makes the call on every finding
 
-On the rows that matter most, the founder picks one of four actions (remove it, load it only after consent, change the policy, take it to a professional) and writes a reason of at least ten characters. A choice with no reason is not recorded.
+Each finding ends with "Your call": I will fix this, This is intended, or I need advice. The agent proposes a fix but does not choose. The downloaded plan is organised by those choices, and anything left untouched is listed under "Not decided yet", never as resolved.
 
-Friction is applied only to those two or three rows. Lower-stakes findings are collapsed under "Other things I noticed" and ask for nothing.
+## 4. The founder can check the agent's work
 
-## 4. Skipping is visible
-
-The founder can download the record at any time. Any row without a decision is listed under "Not reviewed", never as accepted or resolved. The record says what the founder did and did not look at.
+- The switch on the map lets the founder see for themselves what refusing and accepting change.
+- Real screenshots show the page as the scanner saw it, including whether a banner appeared.
+- Every policy quote links to the policy.
+- "How this scan was produced" lists each visit, each model call and its token count, and anything discarded.
 
 ## What the agent says about itself
 
-- When it cannot identify a request, it says "I'm not sure what these are for" and lists them without counting them.
-- When no model was available, it says the statements were found by searching for set phrases and may be incomplete.
-- When a visit did not finish, it says the result may be incomplete.
-- Every result states where and when the scan ran, because consent banners vary by country.
+- Requests it cannot identify are listed as "I'm not sure what these are" and not counted.
+- With no model available it says statements were found by fixed word patterns and may be incomplete.
+- When a visit does not finish it says the picture may be incomplete.
+- It states where the scan ran from, because banners vary by country.
