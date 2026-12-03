@@ -24,6 +24,8 @@ Mismatch gives no legal ruling and no score. It reports what one visit to one pa
 Requires Node 22 or later and pnpm.
 
 ```bash
+git clone https://github.com/itsyaba/mismatch.git
+cd mismatch
 pnpm install
 pnpm exec playwright install chromium
 cp .env.example .env.local   # optional: add free-tier keys
@@ -52,6 +54,20 @@ Any one of these is enough. All are free tiers; no paid model is used anywhere.
 | `OPENROUTER_API_KEY` | OpenRouter free models |
 
 With no key, or when every provider fails, the agent finds policy statements with fixed word patterns instead and says so on screen.
+
+## How it is built
+
+- **Scanner**: Playwright opens the page in three separate browser profiles and records every request and cookie. Events and screenshots stream to the page as they happen.
+- **Tracker list**: 57 common services matched by fixed rules, no model involved.
+- **Policy reader**: finds the privacy policy (English or French) and pulls out its statements. A free model does the reading when a key is present; every quote is checked word for word against the policy text and dropped if it is not there.
+- **Matcher and fixes**: fixed rules pair what the site did with what the policy says, and write the fix from the scripts seen on the page. No model decides a finding.
+- **Stack**: Next.js 16, React 19, TypeScript, CSS modules, Motion, Vitest.
+
+The diagram is in [docs/architecture.md](docs/architecture.md).
+
+## Status
+
+Working locally: scanner, policy reader, live scan view, report and fix plan, with 86 passing tests. Not done yet: public deployment, a run with a real free model key, and the timed test with student founders. [MILESTONES.md](MILESTONES.md) has the full list. No time-saved figure is claimed until people have been timed.
 
 ## Documents
 
